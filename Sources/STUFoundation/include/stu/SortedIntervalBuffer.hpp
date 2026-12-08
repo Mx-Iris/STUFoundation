@@ -1,6 +1,9 @@
 // Copyright 2017–2018 Stephan Tolksdorf
 // STUFoundation: moved from STULabel's namespace stu_label to stu.
 
+// STUFoundation: added #pragma once; STULabel only included this header with #import.
+#pragma once
+
 #import "ThreadLocalAllocator.hpp"
 
 #include <CoreGraphics/CGBase.h> // STUFoundation: CGFloat came from STULabel's Common.hpp.

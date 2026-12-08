@@ -4,6 +4,8 @@
 
 #include "TypeTraits.hpp"
 
+// STUFoundation: std::reference_wrapper is declared in <functional>; building this header as its
+// own Clang module needs the include.
 #include <functional>
 
 namespace stu {

@@ -1,5 +1,8 @@
 // Copyright 2018 Stephan Tolksdorf
 
+// STUFoundation: added #pragma once; STULabel only included this header with #import.
+#pragma once
+
 // STUFoundation: moved from STULabel's namespace stu_label to stu, and included the stu headers
 // directly instead of STULabel's Common.hpp.
 #include "Utility.hpp"

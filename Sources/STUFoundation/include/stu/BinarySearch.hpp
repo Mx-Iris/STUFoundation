@@ -1,5 +1,8 @@
 // Copyright 2017 Stephan Tolksdorf
 
+// STUFoundation: added #pragma once; STULabel only included this header with #import.
+#pragma once
+
 
 #include "ArrayRef.hpp"
 #include "Casts.hpp"
