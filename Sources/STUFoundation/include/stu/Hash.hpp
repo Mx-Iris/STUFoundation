@@ -1,6 +1,7 @@
 // Copyright 2017–2018 Stephan Tolksdorf
 
-// STUFoundation: included the stu headers directly instead of STULabel's Common.hpp.
+// STUFoundation: moved from STULabel's namespace stu_label to stu, and included the stu headers
+// directly instead of STULabel's Common.hpp.
 #include "Utility.hpp"
 #include "Range.hpp"
 
@@ -145,6 +146,8 @@ STU_CONSTEXPR
 void hashableBits(Sink sink, CGRect r) {
   return hashableBits(sink, r.origin.x, r.origin.y, r.size.width, r.size.height);
 }
+
+// STUFoundation: removed the overload for STULabel's STUEdgeInsets.
 
 template <typename Sink, typename Bound>
 STU_CONSTEXPR

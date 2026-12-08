@@ -11,7 +11,7 @@ in STUTiledLayer before it moved here. STUTiledLayer depends on this package.
 ## Layout
 
 - `Sources/STUFoundation/include/stu/` — public headers, included as `"stu/<Header>"`.
-  Headers include each other by bare name (`#include "Array.hpp"`).
+  Headers mostly include each other by bare name (`#include "Array.hpp"`).
 - `Sources/STUFoundation/include/module.modulemap` — Clang modules `stu`,
   `stu_config` and `stu_assert`. Every new header needs a submodule here.
 - `Sources/STUFoundation/stu/` — non-inline sources (`.cpp`, `.m`, `.mm`).
@@ -31,9 +31,15 @@ Check the other platforms (`iOS Simulator`, `macOS,variant=Mac Catalyst`,
 
 ## Conventions
 
-- Code that came from STULabel keeps its original names, namespace (`stu`) and
-  macro prefix (`STU_`). Change it only where the package cannot compile
-  otherwise, and say why in a comment that starts with `STUFoundation:`.
+- Code that came from STULabel keeps its original names and macro prefix (`STU_`).
+  The `stu` layer is unchanged except for the lines marked `STUFoundation:`. The
+  components from STULabel's `Internal` directory (`AtomicEnum`, `Hash`,
+  `HashTable`, `ThreadLocalAllocator`, `SortedIntervalBuffer`,
+  `IntervalSearchTable`) moved from namespace `stu_label` to `stu`, include the
+  `stu` headers they use instead of STULabel's `Common.hpp`, and lost the hash
+  overload for STULabel's `STUEdgeInsets`; each file says so in a
+  `STUFoundation:` comment. Change the code further only where the package
+  cannot compile otherwise, and mark the change the same way.
 - New code (tests, manifest) uses full, unabbreviated names.
 - Write tests in Objective-C++ with XCTest. Swift Testing cannot call these
   templates: Swift does not import move-only C++ types or templated constructors.

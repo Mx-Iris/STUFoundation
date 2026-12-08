@@ -2,6 +2,8 @@
 
 #include "stu/HashTable.hpp"
 
+#include "PlainCPlusPlusUsage.hpp"
+
 namespace {
 
 using IndexSet = stu::HashTable<stu::UInt16, stu::NoType, stu::Malloc>;
@@ -47,6 +49,12 @@ bool containsKey(IndexSet& table, stu::UInt16 key) {
   }
   XCTAssertEqual(table.count(), 100);
   XCTAssertTrue(everyKeyIsFound);
+}
+
+- (void)testHashTableWorksFromPlainCPlusPlus {
+  const unsigned short keys[] = {4, 8, 4, 15, 8};
+
+  XCTAssertEqual(countDistinctKeysFromPlainCPlusPlus(keys, 5), 3);
 }
 
 @end

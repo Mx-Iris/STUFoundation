@@ -4,8 +4,9 @@ Generic C++ building blocks for Apple platforms: containers with inline
 storage, bounds-checked array references, an optional type that also holds
 references, non-allocating function references, arena allocation and more.
 The code comes from [STULabel](https://github.com/stephan-tolksdorf/STULabel)
-by Stephan Tolksdorf and is kept as it was written; it is packaged here so that
-several projects can share one copy.
+by Stephan Tolksdorf and is kept as it was written, apart from the few changes
+needed to stand on its own (marked `STUFoundation:` in the sources and listed in
+[NOTICE](NOTICE)); it is packaged here so that several projects can share one copy.
 
 ## Contents
 
@@ -27,6 +28,9 @@ several projects can share one copy.
 | `stu/IntervalSearchTable.hpp` | Finds the intervals overlapping a range in monotonically increasing interval lists |
 | `stu/AtomicEnum.hpp` | `std::atomic` storage for an enum |
 | `stu/Iterator.hpp`, `stu/ArrayUtils.hpp`, `stu/BinarySearch.hpp` | Iteration, sorting and search helpers |
+| `stu/ScopeGuard.hpp` | `stu::ScopeGuard`, which runs a handler when the scope ends unless dismissed |
+| `stu/OptionsEnum.hpp` | Bitwise operators for option set enums |
+| `stu/Ref.hpp`, `stu/InOut.hpp`, `stu/Parameter.hpp`, `stu/Dollar.hpp` | Non-null references, in-out arguments, strongly typed parameters and `$`-relative indices |
 | `stu/Casts.hpp`, `stu/MinMax.hpp`, `stu/Comparable.hpp`, `stu/TypeTraits.hpp`, `stu/Utility.hpp` | Language utilities |
 | `stu/Assert.h`, `stu/Config.h`, `stu/Config.hpp` | Assertions and configuration macros (`STU_`) |
 | `stu/NSFoundationSupport.hpp` | Helpers for Foundation types (Objective-C++ only) |
@@ -64,6 +68,19 @@ The headers are also available as Clang modules (`stu`, `stu_config` and
 `stu_assert`). Swift cannot use the library directly: Swift's C++
 interoperability does not import move-only types such as `stu::Vector`, nor the
 templated value constructor of `stu::Optional`.
+
+## Using it next to a binary that contains it
+
+A binary framework can contain its own copy of STUFoundation (STUTiledLayer's
+xcframework does: Xcode prelinks the package into the static framework). An app
+can still depend on STUFoundation directly as long as it uses the same version
+as the binary: the linker then takes each symbol once. Two cases fail:
+
+- linking with `-all_load` or `-force_load` loads both copies and stops with
+  duplicate symbols such as `stu::detail::throwBadAlloc()` and
+  `_stu_assertion_failed`;
+- a different STUFoundation version than the one inside the binary is not
+  supported, because the inline templates of both versions end up in one program.
 
 ## Debugging
 

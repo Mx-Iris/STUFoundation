@@ -1,6 +1,7 @@
 // Copyright 2017–2018 Stephan Tolksdorf
 
-// STUFoundation: included the stu headers directly instead of STULabel's Common.hpp.
+// STUFoundation: moved from STULabel's namespace stu_label to stu, and included the stu headers
+// directly instead of STULabel's Common.hpp.
 #include "Utility.hpp"
 #include "ArrayRef.hpp"
 #include "Range.hpp"

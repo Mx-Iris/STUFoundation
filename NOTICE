@@ -10,7 +10,7 @@ Original work:
 
 Modifications (packaging as a standalone Swift package, module and warning
 fixes, and moving STULabel's generic containers and allocators into the stu
-namespace):
+namespace without STULabel's own types; marked "STUFoundation:" in the sources):
     Copyright (c) 2025-2026, Mx-Iris. All rights reserved.
 
 The BSD 2-Clause License applies to both the original work and the

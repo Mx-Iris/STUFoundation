@@ -1,4 +1,5 @@
 // Copyright 2017 Stephan Tolksdorf
+// STUFoundation: moved from STULabel's namespace stu_label to stu.
 
 #import "IntervalSearchTable.hpp"
 
