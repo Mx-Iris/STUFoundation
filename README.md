@@ -21,6 +21,11 @@ several projects can share one copy.
 | `stu/UniquePtr.hpp` | `stu::UniquePtr` with an optional custom deleter |
 | `stu/RefCounting.hpp` | A smart pointer for intrusively reference-counted types |
 | `stu/Range.hpp` | `stu::Range`, a half-open interval with geometry helpers |
+| `stu/HashTable.hpp`, `stu/Hash.hpp` | An open-addressing hash table with caller-supplied hash codes and equality, and hashing helpers (including `CGPoint`, `CGSize`, `CGRect`) |
+| `stu/ThreadLocalAllocator.hpp` | A per-thread arena (`stu::ThreadLocalArenaAllocator`) and the `stu::TempVector` / `stu::TempArray` containers that allocate from it |
+| `stu/SortedIntervalBuffer.hpp` | A sorted list of intervals that merges overlapping ones (thread arena required) |
+| `stu/IntervalSearchTable.hpp` | Finds the intervals overlapping a range in monotonically increasing interval lists |
+| `stu/AtomicEnum.hpp` | `std::atomic` storage for an enum |
 | `stu/Iterator.hpp`, `stu/ArrayUtils.hpp`, `stu/BinarySearch.hpp` | Iteration, sorting and search helpers |
 | `stu/Casts.hpp`, `stu/MinMax.hpp`, `stu/Comparable.hpp`, `stu/TypeTraits.hpp`, `stu/Utility.hpp` | Language utilities |
 | `stu/Assert.h`, `stu/Config.h`, `stu/Config.hpp` | Assertions and configuration macros (`STU_`) |
@@ -59,6 +64,12 @@ The headers are also available as Clang modules (`stu`, `stu_config` and
 `stu_assert`). Swift cannot use the library directly: Swift's C++
 interoperability does not import move-only types such as `stu::Vector`, nor the
 templated value constructor of `stu::Optional`.
+
+## Debugging
+
+`Tools/stu_lldb_formatters.py` adds lldb summaries for `stu` types. Load it
+with `command script import <path>/Tools/stu_lldb_formatters.py`, for example
+from `~/.lldbinit`.
 
 ## Testing
 

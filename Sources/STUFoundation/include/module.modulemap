@@ -139,6 +139,36 @@ module stu {
     export *
   }
 
+  module AtomicEnum {
+    header "stu/AtomicEnum.hpp"
+    export *
+  }
+
+  module Hash {
+    header "stu/Hash.hpp"
+    export *
+  }
+
+  module HashTable {
+    header "stu/HashTable.hpp"
+    export *
+  }
+
+  module ThreadLocalAllocator {
+    header "stu/ThreadLocalAllocator.hpp"
+    export *
+  }
+
+  module SortedIntervalBuffer {
+    header "stu/SortedIntervalBuffer.hpp"
+    export *
+  }
+
+  module IntervalSearchTable {
+    header "stu/IntervalSearchTable.hpp"
+    export *
+  }
+
   module GlobalNamespaceWorkaround {
     textual header "stu/DefineUIntOnCatalystToWorkAroundGlobalNamespacePollution.h"
     textual header "stu/UndefineUIntOnCatalystToWorkAroundGlobalNamespacePollution.h"

@@ -16,6 +16,7 @@ in STUTiledLayer before it moved here. STUTiledLayer depends on this package.
   `stu_config` and `stu_assert`. Every new header needs a submodule here.
 - `Sources/STUFoundation/stu/` — non-inline sources (`.cpp`, `.m`, `.mm`).
 - `Tests/STUFoundationTests/` — Objective-C++ XCTest cases.
+- `Tools/stu_lldb_formatters.py` — lldb summaries for `stu` types, kept outside the target directory.
 
 ## Build and test
 
