@@ -4,9 +4,13 @@ Generic C++ building blocks for Apple platforms: containers with inline
 storage, bounds-checked array references, an optional type that also holds
 references, non-allocating function references, arena allocation and more.
 The code comes from [STULabel](https://github.com/stephan-tolksdorf/STULabel)
-by Stephan Tolksdorf and is kept as it was written, apart from the few changes
-needed to stand on its own (marked `STUFoundation:` in the sources and listed in
-[NOTICE](NOTICE)); it is packaged here so that several projects can share one copy.
+by Stephan Tolksdorf and is kept as it was written. The generic `stu` layer is the
+copy that STUTiledLayer carried, which already differed from STULabel in two
+ways: headers include each other by bare name instead of `"stu/…"`, and
+`Vector`'s move assignment was rewritten to compile with newer compilers. The
+changes made here to stand on its own are marked `STUFoundation:` in the
+sources and listed in [NOTICE](NOTICE). The code is packaged here so that
+several projects can share one copy.
 
 ## Contents
 

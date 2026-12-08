@@ -14,18 +14,18 @@
   stu::ThreadLocalArenaAllocator mainThreadAllocator{stu::Ref{buffer}};
 
   stu::ThreadLocalArenaAllocator* otherThreadInstanceBeforeCreation = &mainThreadAllocator;
-  stu::ThreadLocalArenaAllocator* otherThreadInstanceAfterCreation = nullptr;
+  bool otherThreadInstanceIsItsOwnAllocator = false;
   std::thread otherThread{[&] {
     otherThreadInstanceBeforeCreation = stu::ThreadLocalArenaAllocator::instance();
     stu::ThreadLocalArenaAllocator::InitialBuffer<256> otherBuffer;
     stu::ThreadLocalArenaAllocator otherAllocator{stu::Ref{otherBuffer}};
-    otherThreadInstanceAfterCreation = stu::ThreadLocalArenaAllocator::instance();
+    otherThreadInstanceIsItsOwnAllocator = stu::ThreadLocalArenaAllocator::instance() == &otherAllocator;
   }};
   otherThread.join();
 
   XCTAssertEqual(stu::ThreadLocalArenaAllocator::instance(), &mainThreadAllocator);
   XCTAssertEqual(otherThreadInstanceBeforeCreation, nullptr);
-  XCTAssertNotEqual(otherThreadInstanceAfterCreation, &mainThreadAllocator);
+  XCTAssertTrue(otherThreadInstanceIsItsOwnAllocator);
 }
 
 - (void)testTemporaryVectorAllocatesFromTheThreadArena {
@@ -33,12 +33,15 @@
   stu::ThreadLocalArenaAllocator allocator{stu::Ref{buffer}};
 
   stu::TempVector<int> vector{stu::MaxInitialCapacity{8}};
-  for (int value = 0; value < 100; ++value) {
+  for (int value = 0; value < 8; ++value) {
     vector.append(value);
   }
 
-  XCTAssertEqual(vector.count(), 100);
-  XCTAssertEqual(vector[99], 99);
+  // The arena hands out memory from its initial buffer first.
+  const char* const bufferStart = reinterpret_cast<const char*>(&buffer);
+  const char* const elementsStart = reinterpret_cast<const char*>(vector.begin());
+  XCTAssertEqual(vector.count(), 8);
+  XCTAssertTrue(elementsStart >= bufferStart && elementsStart + 8 * sizeof(int) <= bufferStart + sizeof(buffer));
 }
 
 @end

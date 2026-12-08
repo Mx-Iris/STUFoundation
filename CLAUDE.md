@@ -32,7 +32,11 @@ Check the other platforms (`iOS Simulator`, `macOS,variant=Mac Catalyst`,
 ## Conventions
 
 - Code that came from STULabel keeps its original names and macro prefix (`STU_`).
-  The `stu` layer is unchanged except for the lines marked `STUFoundation:`. The
+  The `stu` layer is the copy STUTiledLayer carried: compared with STULabel it
+  already had flattened includes (`"X.hpp"` instead of `"stu/X.hpp"`) and a
+  rewritten move assignment in `Vector.hpp` (`Base::allocator() = …`); keep both
+  when comparing with or merging from STULabel. Beyond that it is unchanged
+  except for the lines marked `STUFoundation:`. The
   components from STULabel's `Internal` directory (`AtomicEnum`, `Hash`,
   `HashTable`, `ThreadLocalAllocator`, `SortedIntervalBuffer`,
   `IntervalSearchTable`) moved from namespace `stu_label` to `stu`, include the
