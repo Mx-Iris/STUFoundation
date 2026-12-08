@@ -1,0 +1,150 @@
+module stu_config [extern_c] {
+  header "stu/Config.h"
+}
+
+module stu_assert [extern_c] {
+  export stu_config
+  textual header "stu/Assert.h"
+}
+
+module stu {  
+  module Allocation {
+    header "stu/Allocation.hpp"
+    export *
+  }
+
+  module ArenaAllocator {
+    header "stu/ArenaAllocator.hpp"
+    export *
+  }
+
+  module Array {
+    header "stu/Array.hpp"
+    export *
+  }
+
+  module ArrayRef {
+    header "stu/ArrayRef.hpp"
+    export *
+  }
+
+  module ArrayUtils {
+    header "stu/ArrayUtils.hpp"
+    export *
+  }
+
+  module BinarySearch {
+    header "stu/BinarySearch.hpp"
+    export *
+  }
+
+  module Casts {
+    header "stu/Casts.hpp"
+    export *
+  }
+
+  module Comparable {
+    header "stu/Comparable.hpp"
+    export *
+  }
+
+  module Config {
+    header "stu/Config.hpp"
+    export *
+  }
+
+  module Dollar {
+    header "stu/Dollar.hpp"
+    export *
+  }
+
+  module FunctionRef {
+    header "stu/FunctionRef.hpp"
+    export *
+  }
+
+  module InOut {
+    header "stu/InOut.hpp"
+    export *
+  }
+
+  module Iterator {
+    header "stu/Iterator.hpp"
+    export *
+  }
+
+  module MinMax {
+    header "stu/MinMax.hpp"
+    export *
+  }
+
+  module Optional {
+    header "stu/Optional.hpp"
+    export *
+  }
+
+  module OptionsEnum {
+    header "stu/OptionsEnum.hpp"
+    export *
+  }
+
+  module Parameter {
+    header "stu/Parameter.hpp"
+    export *
+  }
+
+  module Range {
+    header "stu/Range.hpp"
+    export *
+  }
+
+  module Ref {
+    header "stu/Ref.hpp"
+    export *
+  }
+
+  module RefCounting {
+    header "stu/RefCounting.hpp"
+    export *
+  }
+
+  module ScopeGuard {
+    header "stu/ScopeGuard.hpp"
+    export *
+  }
+
+  module TypeTraits {
+    header "stu/TypeTraits.hpp"
+    export *
+  }
+
+  module UniquePtr {
+    header "stu/UniquePtr.hpp"
+    export *
+  }
+
+  module Utility {
+    header "stu/Utility.hpp"
+    export *
+  }
+
+  module Vector {
+    header "stu/Vector.hpp"
+    export *
+  }
+
+  module NSFoundationSupport {
+    requires objc
+    header "stu/NSFoundationSupport.hpp"
+    export *
+  }
+
+  module GlobalNamespaceWorkaround {
+    textual header "stu/DefineUIntOnCatalystToWorkAroundGlobalNamespacePollution.h"
+    textual header "stu/UndefineUIntOnCatalystToWorkAroundGlobalNamespacePollution.h"
+  }
+
+  export *
+}
+
+

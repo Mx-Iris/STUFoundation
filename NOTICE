@@ -1,0 +1,17 @@
+STUFoundation
+
+This product contains the generic C++ support library ("stu") of STULabel by
+Stephan Tolksdorf (https://github.com/stephan-tolksdorf/STULabel), distributed
+under the BSD 2-Clause License, as it was maintained in STUTiledLayer, together
+with further generic components of STULabel.
+
+Original work:
+    Copyright (c) 2016-2018, Stephan Tolksdorf. All rights reserved.
+
+Modifications (packaging as a standalone Swift package, module and warning
+fixes, and moving STULabel's generic containers and allocators into the stu
+namespace):
+    Copyright (c) 2025-2026, Mx-Iris. All rights reserved.
+
+The BSD 2-Clause License applies to both the original work and the
+modifications. See the LICENSE file for the full text.

@@ -1,0 +1,73 @@
+# STUFoundation
+
+Generic C++ building blocks for Apple platforms: containers with inline
+storage, bounds-checked array references, an optional type that also holds
+references, non-allocating function references, arena allocation and more.
+The code comes from [STULabel](https://github.com/stephan-tolksdorf/STULabel)
+by Stephan Tolksdorf and is kept as it was written; it is packaged here so that
+several projects can share one copy.
+
+## Contents
+
+| Header | What it provides |
+|---|---|
+| `stu/Vector.hpp` | `stu::Vector`, a growable array with optional inline storage (an odd number of elements) |
+| `stu/Array.hpp` | `stu::Array`, an array whose count is fixed at creation, stored inline or allocated |
+| `stu/ArrayRef.hpp` | `stu::ArrayRef`, a bounds-checked view of contiguous elements, with slicing |
+| `stu/Optional.hpp` | `stu::Optional`, including optional references |
+| `stu/FunctionRef.hpp` | `stu::FunctionRef`, a non-owning, non-allocating callable reference |
+| `stu/ArenaAllocator.hpp` | `stu::ArenaAllocator`, bump allocation from an initial buffer plus heap blocks |
+| `stu/Allocation.hpp` | Allocator interface and `stu::Malloc` |
+| `stu/UniquePtr.hpp` | `stu::UniquePtr` with an optional custom deleter |
+| `stu/RefCounting.hpp` | A smart pointer for intrusively reference-counted types |
+| `stu/Range.hpp` | `stu::Range`, a half-open interval with geometry helpers |
+| `stu/Iterator.hpp`, `stu/ArrayUtils.hpp`, `stu/BinarySearch.hpp` | Iteration, sorting and search helpers |
+| `stu/Casts.hpp`, `stu/MinMax.hpp`, `stu/Comparable.hpp`, `stu/TypeTraits.hpp`, `stu/Utility.hpp` | Language utilities |
+| `stu/Assert.h`, `stu/Config.h`, `stu/Config.hpp` | Assertions and configuration macros (`STU_`) |
+| `stu/NSFoundationSupport.hpp` | Helpers for Foundation types (Objective-C++ only) |
+
+## Requirements
+
+- iOS 13, macOS 10.15, Mac Catalyst 13 or visionOS 1 and later
+- C++20 (the package builds its sources as `gnu++20`)
+- Files that include `stu/NSFoundationSupport.hpp` must be Objective-C++
+
+## Installation
+
+Add the package with Swift Package Manager:
+
+```swift
+.package(url: "https://github.com/Mx-Iris/STUFoundation", .upToNextMinor(from: "0.1.0"))
+```
+
+and add the `STUFoundation` product to a target that contains C++ or
+Objective-C++ sources. While the version is below 1.0, minor versions may
+contain source-breaking changes.
+
+## Usage
+
+Include the headers with the `stu/` prefix:
+
+```cpp
+#include "stu/Vector.hpp"
+
+stu::Vector<int, 3> numbers; // up to 3 elements without a heap allocation
+numbers.append(1);
+```
+
+The headers are also available as Clang modules (`stu`, `stu_config` and
+`stu_assert`). Swift cannot use the library directly: Swift's C++
+interoperability does not import move-only types such as `stu::Vector`, nor the
+templated value constructor of `stu::Optional`.
+
+## Testing
+
+```bash
+swift test
+```
+
+The tests are Objective-C++ `XCTestCase` subclasses in `Tests/STUFoundationTests`.
+
+## License
+
+BSD 2-Clause. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
